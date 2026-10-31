@@ -32,7 +32,7 @@ public:
   void dump(unsigned int indent = 2);
   ExifIfd getIfd() const;
 
-  ExifEntry * _getRaw() const;
+  ExifEntry *_getRaw() const;
 
 private:
   ExifEntry *exif_entry;

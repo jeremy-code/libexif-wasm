@@ -53,7 +53,7 @@ ExifEntryArray JsExifContent::getEntries() const {
   return ExifEntryArray(emscripten::val::array(result));
 }
 
-void JsExifContent::setEntries(ExifEntryArray &entries) {
+void JsExifContent::setEntries(const ExifEntryArray &entries) {
   std::vector<JsExifEntry> incoming =
       emscripten::vecFromJSArray<JsExifEntry>(entries);
 

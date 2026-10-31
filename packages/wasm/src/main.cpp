@@ -258,8 +258,11 @@ EMSCRIPTEN_BINDINGS(libexif) {
       .property("count", &JsExifContent::getCount, &JsExifContent::setCount)
       .property("ifd", &JsExifContent::getIfd)
       .property("entries", &JsExifContent::getEntries,
+                &JsExifContent::setEntries,
                 emscripten::return_value_policy::take_ownership())
       .function("dump(indent)", &JsExifContent::dump)
+      .property("parent", &JsExifContent::getParent, &JsExifContent::setParent,
+                emscripten::return_value_policy::take_ownership())
       .function("getEntry(tag)", &JsExifContent::getEntry)
       .function("addEntry(entry)", &JsExifContent::addEntry)
       .function("removeEntry(entry)", &JsExifContent::removeEntry);
