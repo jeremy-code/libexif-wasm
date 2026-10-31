@@ -53,26 +53,22 @@ ExifEntryArray JsExifContent::getEntries() const {
   return ExifEntryArray(emscripten::val::array(result));
 }
 
-// void JsExifContent::setEntries(const emscripten::val &entries) {
-//   // Copies hold their own references, so entries stay alive while we detach
-//   // them from this content below.
-//   std::vector<JsExifEntry> incoming =
-//       emscripten::vecFromJSArray<JsExifEntry>(entries);
+void JsExifContent::setEntries(ExifEntryArray &entries) {
+  std::vector<JsExifEntry> incoming =
+      emscripten::vecFromJSArray<JsExifEntry>(entries);
 
-//   // Detach the current entries (clears their parent pointers)...
-//   while (exif_content->count > 0) {
-//     unsigned int before = exif_content->count;
-//     exif_content_remove_entry(exif_content, exif_content->entries[before -
-//     1]); if (exif_content->count == before) {
-//       throw std::runtime_error("setEntries: failed to remove entry");
-//     }
-//   }
+  while (exif_content->count > 0) {
+    unsigned int before = exif_content->count;
+    exif_content_remove_entry(exif_content, exif_content->entries[before - 1]);
+    if (exif_content->count == before) {
+      throw std::runtime_error("setEntries: failed to remove entry");
+    }
+  }
 
-//   // ...then attach the new ones (add_entry takes its own reference).
-//   for (JsExifEntry &entry : incoming) {
-//     exif_content_add_entry(exif_content, entry.exif_entry);
-//   }
-// }
+  for (JsExifEntry &entry : incoming) {
+    exif_content_add_entry(exif_content, entry._getRaw());
+  }
+}
 
 void JsExifContent::dump(unsigned int indent) {
   exif_content_dump(exif_content, indent);

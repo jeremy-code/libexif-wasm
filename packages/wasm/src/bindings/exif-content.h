@@ -14,7 +14,7 @@ public:
   ~JsExifContent();
 
   ExifEntryArray getEntries() const;
-  // void setEntries(const emscripten::val &entries);
+  void setEntries(ExifEntryArray &entries);
   unsigned int getCount() const;
   void setCount(unsigned int c);
 
