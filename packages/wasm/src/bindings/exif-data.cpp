@@ -110,3 +110,5 @@ void JsExifData::setOption(ExifDataOption o) {
 void JsExifData::unsetOption(ExifDataOption o) {
   exif_data_unset_option(exif_data, o);
 }
+
+ExifData *JsExifData::_getRaw() const { return exif_data; }

@@ -33,6 +33,9 @@ public:
 
   void setOption(ExifDataOption o);
   void unsetOption(ExifDataOption o);
+
+  ExifData *_getRaw() const;
+
 private:
   ExifData *exif_data;
 };

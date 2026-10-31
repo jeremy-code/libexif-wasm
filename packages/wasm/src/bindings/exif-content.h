@@ -5,7 +5,7 @@
 #include "exif-entry.h"
 #include "libexif/exif-content.h"
 
-// class JsExifData;
+class JsExifData;
 
 class JsExifContent {
 public:
@@ -21,8 +21,8 @@ public:
   ExifIfd getIfd() const;
   void dump(unsigned int indent = 2);
 
-  // JsExifData getParent() const;
-  // void setParent(const JsExifData &d) const;
+  JsExifData getParent() const;
+  void setParent(JsExifData d);
 
   void addEntry(JsExifEntry entry);
   void removeEntry(JsExifEntry entry);

@@ -1,5 +1,6 @@
 #include "exif-content.h"
 
+#include "exif-data.h"
 #include "exif-entry.h"
 #include "libexif/exif-content.h"
 #include <iostream>
@@ -27,6 +28,14 @@ JsExifContent::~JsExifContent() {
 
 unsigned int JsExifContent::getCount() const { return exif_content->count; }
 void JsExifContent::setCount(unsigned int c) { exif_content->count = c; }
+
+JsExifData JsExifContent::getParent() const {
+  return JsExifData(exif_content->parent);
+}
+
+void JsExifContent::setParent(JsExifData d) {
+  exif_content->parent = d._getRaw();
+}
 
 ExifIfd JsExifContent::getIfd() const {
   ExifIfd ifd = exif_content_get_ifd(exif_content);
