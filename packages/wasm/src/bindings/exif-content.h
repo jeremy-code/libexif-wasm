@@ -26,7 +26,7 @@ public:
 
   void addEntry(JsExifEntry entry);
   void removeEntry(JsExifEntry entry);
-  JsExifEntry getEntry(ExifTagUnified tag);
+  std::optional<JsExifEntry> getEntry(ExifTagUnified tag);
 
 private:
   ExifContent *exif_content;

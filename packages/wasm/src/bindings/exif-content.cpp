@@ -74,9 +74,15 @@ void JsExifContent::dump(unsigned int indent) {
   exif_content_dump(exif_content, indent);
 }
 
-JsExifEntry JsExifContent::getEntry(ExifTagUnified tag) {
-  return JsExifEntry(
-      exif_content_get_entry(exif_content, static_cast<ExifTag>(tag)));
+std::optional<JsExifEntry> JsExifContent::getEntry(ExifTagUnified tag) {
+  ExifEntry *entry =
+      exif_content_get_entry(exif_content, static_cast<ExifTag>(tag));
+
+  if (entry == nullptr) {
+    return std::nullopt;
+  }
+
+  return JsExifEntry(entry, false);
 }
 
 void JsExifContent::addEntry(JsExifEntry entry) {

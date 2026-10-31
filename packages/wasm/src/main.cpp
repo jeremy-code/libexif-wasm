@@ -16,6 +16,8 @@ EMSCRIPTEN_BINDINGS(libexif) {
                         "Uint16Array<ArrayBuffer> | Uint32Array<ArrayBuffer> | "
                         "Int16Array<ArrayBuffer> | Int32Array<ArrayBuffer>");
 
+  emscripten::register_optional<JsExifEntry>();
+
   emscripten::enum_<ExifDataOption>("ExifDataOption")
       .value("IGNORE_UNKNOWN_TAGS", EXIF_DATA_OPTION_IGNORE_UNKNOWN_TAGS)
       .value("FOLLOW_SPECIFICATION", EXIF_DATA_OPTION_FOLLOW_SPECIFICATION)
