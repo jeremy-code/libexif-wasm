@@ -1,3 +1,5 @@
+/// <reference lib="dom" />
+
 import { getFixture } from "@libexif-wasm/test-fixtures";
 import init from "@libexif-wasm/wasm/libexif.js";
 import { describe, it, expect } from "vitest";
