@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <vector>
 
-JsExifEntry::JsExifEntry() : exif_entry(exif_entry_new()) {
+JsExifEntry::JsExifEntry() : exif_entry(exif_entry_new()), owns_memory(true) {
   if (exif_entry == nullptr) {
     throw std::runtime_error("exif_entry_new failed");
   }
@@ -21,6 +21,13 @@ JsExifEntry::JsExifEntry(ExifEntry *entry, bool owns)
 JsExifEntry::~JsExifEntry() {
   if (exif_entry != nullptr && owns_memory) {
     exif_entry_unref(exif_entry);
+  }
+}
+
+JsExifEntry::JsExifEntry(const JsExifEntry &other)
+    : exif_entry(other.exif_entry), owns_memory(other.owns_memory) {
+  if (exif_entry != nullptr && owns_memory) {
+    exif_entry_ref(exif_entry);
   }
 }
 
@@ -56,6 +63,30 @@ Uint8Array JsExifEntry::getData() const {
   }
   return Uint8Array(emscripten::val(
       emscripten::typed_memory_view(exif_entry->size, exif_entry->data)));
+}
+
+void JsExifEntry::setData(Uint8Array _data) {
+  std::vector<uint8_t> data =
+      emscripten::convertJSArrayToNumberVector<uint8_t>(emscripten::val(_data));
+
+  if (exif_entry->size == data.size()) {
+    std::copy(data.begin(), data.end(), exif_entry->data);
+    return;
+  }
+  unsigned char *new_data =
+      static_cast<unsigned char *>(std::malloc(data.size() * sizeof(uint8_t)));
+  if (new_data == nullptr) {
+    throw std::runtime_error("std::malloc failed");
+  }
+  std::copy(data.begin(), data.end(), new_data);
+
+  unsigned char *old_data = exif_entry->data;
+
+  exif_entry->size = data.size();
+  exif_entry->components =
+      data.size() / (exif_format_get_size(exif_entry->format));
+  exif_entry->data = new_data;
+  std::free(old_data);
 }
 
 inline emscripten::val getTypedArray(ExifFormat format, unsigned long size) {

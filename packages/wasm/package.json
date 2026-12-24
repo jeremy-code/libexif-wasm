@@ -21,7 +21,8 @@
   },
   "scripts": {
     "build": "./scripts/build.sh",
-    "format": "find -E src -regex '.*\\.(cpp|h)' | xargs clang-format -i"
+    "format": "find -E src -regex '.*\\.(cpp|h)' | xargs clang-format -i",
+    "test": "vitest run"
   },
   "devDependencies": {
     "@libexif-wasm/test-fixtures": "workspace:",

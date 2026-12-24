@@ -10,6 +10,8 @@
 #include <stdexcept>
 
 JsExifData::JsExifData() : exif_data(exif_data_new()) {
+  ExifData *exif_data_ptr = exif_data_new();
+  exif_data_free(exif_data_ptr);
   if (exif_data == nullptr) {
     throw std::runtime_error("exif_data_new failed");
   }
@@ -22,8 +24,8 @@ JsExifData::JsExifData(ExifData *data) : exif_data(data) {
 }
 
 JsExifData::~JsExifData() {
+  exif_data_free(exif_data);
   if (exif_data != nullptr) {
-    exif_data_unref(exif_data);
   }
 }
 

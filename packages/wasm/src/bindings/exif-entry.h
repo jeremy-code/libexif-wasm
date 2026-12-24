@@ -13,6 +13,7 @@ class JsExifEntry {
 public:
   JsExifEntry();
   explicit JsExifEntry(ExifEntry *entry, bool owns = true);
+  JsExifEntry(const JsExifEntry &other);
   ~JsExifEntry();
 
   // ExifEntry* members
@@ -24,6 +25,7 @@ public:
   void setComponents(unsigned long components);
   unsigned int getSize() const;
   Uint8Array getData() const;
+  void setData(Uint8Array data);
   ExifTypedArray getTypedData() const;
 
   void initialize(ExifTagUnified tag);
